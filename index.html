@@ -403,6 +403,9 @@ button {
 .quote-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.two-col > * {
+  min-width: 0;
+}
 .hero-visual,
 .placeholder-card {
   position: relative;
@@ -646,6 +649,28 @@ button {
   transform: translateY(-6px);
   box-shadow: var(--shadow-md);
 }
+.home-services-grid .service-card {
+  display: flex;
+  min-height: 22rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  overflow: hidden;
+  background-color: var(--dark-800);
+  background-position: center;
+  background-size: cover;
+  color: var(--white);
+}
+.home-services-grid .service-card h3,
+.home-services-grid .service-card p {
+  color: var(--white);
+}
+.home-services-grid .service-card p {
+  opacity: 0.9;
+}
+.home-services-grid .service-card .service-card-link {
+  color: var(--white) !important;
+}
     /* ===== TESTIMONIALS ===== */
     .testimonial-slider {
       position: relative;
@@ -665,6 +690,27 @@ button {
       padding: 0 0.75rem;
       display: flex;
       justify-content: center;
+    }
+    .testimonial-slide .panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .testimonial-slide .panel > p {
+      width: 100%;
+      max-width: 44rem;
+      text-align: center;
+    }
+    .testimonial-slide .panel > div {
+      justify-content: center;
+      width: 100%;
+    }
+    .testimonial-slide .testimonial-rating {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
     }
     .testimonial-card {
       position: relative;
@@ -1139,6 +1185,7 @@ textarea {
 .quote-fab {
   position: fixed;
   right: 1.25rem;
+  left: auto;
   z-index: 45;
   display: inline-flex;
   align-items: center;
@@ -1245,7 +1292,7 @@ textarea {
   .service-row,
   .contact-grid,
   .quote-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .service-row > div:last-child {
     display: none !important;
@@ -1372,6 +1419,7 @@ textarea {
   .whatsapp-fab,
   .quote-fab {
     right: 1rem;
+    left: auto;
     font-size: 0.85rem;
   }
 
@@ -1497,6 +1545,10 @@ textarea {
   .section-muted h4,
   .section-muted p {
     text-align: left !important;
+  }
+
+  .section-muted .testimonial-slide .panel > p {
+    text-align: center !important;
   }
   
   .section-muted .placeholder {
@@ -1683,6 +1735,286 @@ textarea {
     animation: none;
   }
 }
+.festive-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(38rem, calc(100svh - 5rem), 52rem);
+  padding: clamp(3rem, 8vw, 7rem) 0;
+  color: #fff;
+  background: #10213b;
+}
+.festive-hero[hidden] { display: none !important; }
+.festive-hero__inner {
+  width: min(var(--container), calc(100% - 2rem));
+  margin: 0 auto;
+}
+.festive-offer__slides,
+.festive-offer__slides::after {
+  position: absolute;
+  inset: 0;
+}
+.festive-offer__slides {
+  z-index: -2;
+  overflow: hidden;
+}
+.festive-offer__slides::after {
+  content: "";
+  background: linear-gradient(90deg, rgba(8, 24, 43, 0.94), rgba(8, 24, 43, 0.72) 58%, rgba(8, 24, 43, 0.36));
+}
+.festive-offer__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.festive-offer__slide.is-active { opacity: 1; }
+.festive-offer__content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+  animation: festiveOfferEnter 700ms ease-out both;
+}
+.festive-offer__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(255, 196, 91, 0.45);
+  border-radius: 999px;
+  color: #ffd28a;
+  background: rgba(15, 31, 51, 0.62);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.festive-offer__eyebrow .icon { width: 0.85rem; height: 0.85rem; }
+.festive-offer__title {
+  margin: 1rem 0 0;
+  color: #fff;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.festive-offer__copy {
+  max-width: 39rem;
+  margin: 0.9rem 0 0;
+  color: rgba(255, 255, 255, 0.88);
+}
+.festive-offer__details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+  margin-top: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.86rem;
+}
+.festive-offer__code {
+  padding: 0.25rem 0.55rem;
+  border: 1px dashed rgba(255, 210, 138, 0.72);
+  border-radius: 0.4rem;
+  color: #ffd28a;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.festive-offer__countdown {
+  display: flex;
+  gap: 0.45rem;
+}
+.festive-offer__countdown span {
+  min-width: 3.4rem;
+  padding: 0.4rem 0.45rem;
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.13);
+  text-align: center;
+}
+.festive-offer__countdown strong,
+.festive-offer__countdown small {
+  display: block;
+}
+.festive-offer__countdown strong { color: #fff; font-size: 1rem; line-height: 1.2; }
+.festive-offer__countdown small { color: rgba(255, 255, 255, 0.75); font-size: 0.62rem; }
+.festive-offer__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.3rem;
+  border-radius: 0.75rem;
+  color: #17243a;
+  background: #ffbd54;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  font-weight: 800;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.festive-offer__button:hover {
+  transform: translateY(-3px);
+  background: #ffd28a;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+.festive-offer__countdown[hidden] { display: none !important; }
+@keyframes festiveOfferEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 600px) {
+  .festive-hero {
+    min-height: max(38rem, calc(100svh - 5rem));
+    padding: 3rem 0;
+  }
+  .festive-offer__slides::after {
+    background: linear-gradient(90deg, rgba(8, 24, 43, 0.94), rgba(8, 24, 43, 0.76));
+  }
+  .festive-offer__details { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 768px) {
+  main,
+  footer,
+  header .mobile-menu {
+    text-align: center !important;
+  }
+
+  main *,
+  footer *,
+  header .mobile-menu * {
+    text-align: center !important;
+  }
+
+  main .container,
+  footer .container,
+  main .section-head,
+  main .section-head.left,
+  main .section-head *,
+  main p,
+  main h1,
+  main h2,
+  main h3,
+  main h4,
+  footer p,
+  footer h3,
+  footer h4,
+  footer li,
+  footer a {
+    text-align: center !important;
+  }
+
+  main .inline-actions,
+  main .hero-buttons,
+  main .hero-grid,
+  main .hero-inner,
+  main .stats-inline,
+  main .stats-grid,
+  main .card-grid,
+  main .process-grid,
+  main .blog-grid,
+  main .portfolio-grid,
+  main .values-grid,
+  main .team-grid,
+  footer .footer-cta .container,
+  footer .footer-bottom .container,
+  footer .footer-bottom-links,
+  footer .inline-actions,
+  footer .footer-social,
+  footer .newsletter-form,
+  header .mobile-menu .container {
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  main .inline-actions,
+  footer .inline-actions,
+  footer .footer-bottom-links,
+  footer .footer-social,
+  footer .newsletter-form {
+    width: 100%;
+  }
+
+  main .btn,
+  main .btn-outline,
+  main .btn-white,
+  footer .btn,
+  footer .btn-outline,
+  footer button,
+  header .mobile-menu .btn {
+    align-self: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  main .section-muted .card-grid.two .reveal-up > div {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  main .section-muted .card-grid.two h4,
+  main .section-muted .card-grid.two p,
+  main .section-muted h2,
+  main .section-muted h3,
+  main .section-muted h4,
+  main .section-muted p {
+    text-align: center !important;
+  }
+
+  footer .footer-cta .container,
+  footer .footer-bottom .container,
+  footer .footer-grid > div {
+    flex-direction: column;
+  }
+
+  footer .footer-grid > div,
+  footer .clean-list li,
+  footer .footer-discover {
+    align-items: center;
+  }
+
+  footer .clean-list li {
+    justify-content: center;
+  }
+
+  footer .footer-grid > div {
+    display: flex;
+  }
+
+  footer .footer-discover__links {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  footer .footer-discover__links > a {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .whatsapp-fab,
+  .quote-fab {
+    right: 1rem;
+    left: auto;
+  }
+
+  .quote-fab.show {
+    transform: translate(0, 0);
+  }
+
+  .festive-offer__details {
+    align-items: center !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festive-offer__slide { transition: none; }
+  .festive-offer__content { animation: none; }
+  .festive-offer__button { transition: none; }
+}
   </style>
 </head>
 <body data-page='home'>
@@ -1761,7 +2093,7 @@ window.SITE_DATA = {
       features: ['Logo Design & Brand Identity', 'Brand Guidelines & Style Guides', 'Business Cards & Stationery', 'Corporate Merchandise', 'Brand Strategy Consulting'],
       icon: 'briefcase',
       gradient: 'gradient-primary',
-      image: 'https://assets.zyrosite.com/A0xe5ryPLWs7k8NG/letshego-board-GMF7xhsqgVu5sfWr.jpeg'
+      image: 'assets/images/Corporate%20Branding/Manzini%20Wall%20painting.jpeg'
     },
     {
       id: 'promotional-products',
@@ -1771,7 +2103,7 @@ window.SITE_DATA = {
       features: ['Custom Mugs & Drinkware', 'Branded Pens & Stationery', 'Tech Accessories', 'Corporate Gift Sets', 'Event Giveaways'],
       icon: 'gift',
       gradient: 'gradient-accent',
-      image: 'https://assets.zyrosite.com/A0xe5ryPLWs7k8NG/diary-and-pens-rdQLcCzUf3rSEhAf.jpeg'
+      image: 'assets/images/September/Stainless%20Cups.jpeg'
     },
     {
       id: 'printing-services',
@@ -1781,7 +2113,7 @@ window.SITE_DATA = {
       features: ['Business Cards & Flyers', 'Brochures & Catalogs', 'Sublimation Printing', 'Digital & Offset Printing', 'Packaging Design & Print'],
       icon: 'printer',
       gradient: 'gradient-dark',
-      image: 'https://assets.zyrosite.com/A0xe5ryPLWs7k8NG/frosting-RgRquBftchPq8cgx.jpeg'
+      image: 'assets/images/September/Tshirt%20Press%20Printing.jpeg'
     },
     {
       id: 'custom-apparel',
@@ -1791,7 +2123,7 @@ window.SITE_DATA = {
       features: ['Sublimated T-Shirts & Polos', 'Custom Jackets & Hoodies', 'Corporate Uniforms', 'Sports & Team Wear', 'Event Merchandise'],
       icon: 'shirt',
       gradient: 'gradient-mixed',
-      image: 'https://assets.zyrosite.com/A0xe5ryPLWs7k8NG/sadc-hatiii-2026-01-30-at-09.16.27-pPnMW0UDVFdi4AeB.jpeg'
+      image: 'assets/images/Apparel/Uniform.png'
     },
     {
       id: 'large-format-printing',
@@ -1801,7 +2133,7 @@ window.SITE_DATA = {
       features: ['Pull-Up & Roll-Up Banners', 'Exhibition Stands & Graphics', 'Outdoor Signage & Billboards', 'Vehicle Wraps & Branding', 'Wall Graphics & Murals'],
       icon: 'panel',
       gradient: 'gradient-dark-green',
-      image: 'https://assets.zyrosite.com/A0xe5ryPLWs7k8NG/engine-NnrIUtUeFqd1tK1B.jpeg'
+      image: 'assets/images/Exhibition%20Stands/Gazebo%20Exhibition.png'
     }
   ],
   stats: [
@@ -1828,8 +2160,23 @@ window.SITE_DATA = {
   ],
   portfolioCategories: ['All', 'Corporate Branding', 'Apparel', 'Promotional Items', 'Signage & Banners', 'Exhibition', 'Promotional Videos'],
   portfolioItems: [
-  { id: 76, title: 'Sublimated Golf Tshirt', category: 'Apparel', description: 'sublimated golf tshirts, activations, and branded storytelling.', gradient: 'gradient-mixed', image: 'assets/images/July/Tshirt (2).png' },
-  { id: 76, title: 'K&H, Sublimated Golf Tshirt', category: 'Apparel', description: 'sublimated golf tshirts', gradient: 'gradient-mixed', image: 'assets/images/July/Tshirt (1).png' },
+  { id: 91, title: 'Celebrating Community & Sport — Custom Sublimated Golf Shirts for Mbabane Day!', category: 'Apparel', description: 'Outfitting participants and organizers for Mbabane Day with custom-sublimated corporate golf shirts! Look unified, professional, and ready for action at your next corporate tournament or civic celebration.', gradient: 'gradient-mixed', image: 'assets/images/November/Mbabane-Day-Group-pic.jpeg' },   
+  { id: 90, title: 'Empowering Team Presence — Custom Sublimated Golf Shirts for the Municipal Council of Mbabane!', category: 'Apparel', description: 'Outfitting the team at the Municipal Council of Mbabane with vibrant, custom-sublimated polo golf shirts! Perfect for conferences, official expos, and corporate events to ensure a polished, unified, and memorable team presentation.', gradient: 'gradient-mixed', image: 'assets/images/November/Manicipal-Council.jpeg' }, 
+  { id: 89, title: 'Elevating Brand Presence — Premium Custom Golf Shirts for Busi Quip (Pty) Ltd!', category: 'Apparel', description: 'Outfitting the team at Busi Quip (Pty) Ltd with high-quality custom corporate golf shirts! Stand out at outdoor events, look cohesive, and represent your brand with confidence.', gradient: 'gradient-mixed', image: 'assets/images/November/Busiquip.jpeg' }, 
+  { id: 88, title: 'HONORING EXCELLENCE — PREMIUM CUSTOM AWARDS & TROPHIES!', category: 'Apparel', description: 'Celebrate top performers and monumental milestones with custom-engraved glass, acrylic, and wooden awards. Recognize outstanding achievement and inspire victory with Sibeve!', gradient: 'gradient-mixed', image: 'assets/images/October/Trophie-2.jpeg' },    
+  { id: 87, title: 'MAKE EVERY EVENT UNFORGETTABLE.', category: 'Apparel', description: 'From vibrant, custom-sublimated sports apparel to interactive photo frames and event banners, Sibeve helps you create a lasting impact at every activation. Capture, connect, and grow your brand with Sibeve!', gradient: 'gradient-mixed', image: 'assets/images/October/Sports-council-shukuma-individual.jpeg' },  
+  { id: 86, title: 'DRIVING ACTIVE COMMUNITIES — VIBRANT BRANDING FOR SHUKUMA ESWATINI!', category: 'Apparel', description: 'From custom-printed event t-shirts to high-visibility feather banners, our vibrant sublimation printing brings community movements to life. Power your sports events and health initiatives with Sibeve!', gradient: 'gradient-mixed', image: 'assets/images/October/Sports-council-shukuma.jpeg' },
+  { id: 85, title: 'Powering The GREEN MAMBA LADIES FC — Championship looks with sublimation!', category: 'Apparel', description: 'Outfitting the fierce Green Mamba Ladies Football Club with premium, custom-sublimated sportswear! Look sharp, stay comfortable, and dominate the match in style with Sibeve.', gradient: 'gradient-mixed', image: 'assets/images/Donations/Green%20Mamba%20Ladies%20Football%20Club.jpeg' },
+  { id: 84, title: 'Vibrant Custom Apparel — Elevate Your Brand With Sublimation!', category: 'Promotional Items', description: 'Proudly representing Eswatini with custom sportswear and promotional gear! Strong brands unite communities and inspire progress—partner with Sibeve for high-impact branding solutions.', gradient: 'gradient-mixed', image: 'assets/images/September/ANTI%20CORRUPTION.jpeg' }, 
+  { id: 83, title: 'Insulated Stainless Steel Tumblers', category: 'Promotional Items', description: 'Double-wall stainless steel tumblers personalized with custom logos.', gradient: 'gradient-mixed', image: 'assets/images/September/Stainless%20Cups.jpeg' },  
+  { id: 82, title: 'Professional Custom Jersey Printing & Branding', category: 'Apparel', description: 'Precision heat-press and dye sublimation printing for custom sports jerseys.', gradient: 'gradient-mixed', image: 'assets/images/September/Tshirt%20Press%20printing%20(1).jpeg' },
+  { id: 81, title: 'Custom Heat Press Vinyl Jersey Printing', category: 'Apparel', description: 'Precision heat transfer vinyl application for customized sports kits, team uniforms, and personalized player numbers with a smooth, durable finish.', gradient: 'gradient-mixed', image: 'assets/images/September/Tshirt%20Press%20printing.jpeg' },
+  { id: 80, title: 'Full-Sublimation Custom Soccer & Team Shirts', category: 'Apparel', description: 'Professional full-color dye sublimation t-shirt printing for sports clubs, corporate leagues, and customized promotional sportswear with vibrant, fade-resistant finishes.', gradient: 'gradient-mixed', image: 'assets/images/September/Tshirt%20Press%20printing%20(2).jpeg' },
+  { id: 79, title: 'Permier Independent Lihiya', category: 'Apparel', description: 'Vibrant, high-definition printed promotional fabric wraps tailored for independent schools, corporate anniversaries, cultural celebrations.', gradient: 'gradient-mixed', image: 'assets/images/September/Premier%20Lihiya.jpeg' },
+  { id: 78, title: 'Handcrafted Eswatini Beaded Emagcebesha Necklaces', category: 'Apparel', description: 'Handcrafted traditional beaded necklaces and cultural jewelry designed for events, schools, dance troupes, and corporate souvenir gifts', gradient: 'gradient-mixed', image: 'assets/images/September/Emagcebesha.jpeg' },
+  //new updated portfolio items
+  { id: 77, title: 'High-Quality Branded Sublimated Polo Shirts', category: 'Apparel', description: 'Custom sublimated golf t-shirts engineered for corporate branding, promotional activations, and high-impact company storytelling.', gradient: 'gradient-mixed', image: 'assets/images/July/Tshirt (2).png' },
+  { id: 76, title: 'K&H, Sublimated Golf Tshirt', category: 'Apparel', description: 'sublimated golf tshirts, activations, and branded storytelling.', gradient: 'gradient-mixed', image: 'assets/images/July/Tshirt (1).png' },
   { id: 75, title: 'Poster Prints', category: 'Corporate Branding', description: 'Promotional poster prints, activations, and branded storytelling.', gradient: 'gradient-mixed', image: 'assets/images/July/poster.jpeg' },
   { id: 74, title: 'Poster Prints', category: 'Corporate Branding', description: 'Promotional poster prints, activations, and branded storytelling.', gradient: 'gradient-mixed', image: 'assets/images/July/poster (2).jpeg' },
   { id: 73, title: 'Poster Prints', category: 'Corporate Branding', description: 'Promotional poster prints, activations, and branded storytelling.', gradient: 'gradient-mixed', image: 'assets/images/July/poster (1).jpeg' },  
@@ -1927,6 +2274,8 @@ const { company, navLinks, services, stats, testimonials, portfolioCategories, p
 
 const shell = document.getElementById('site-shell');
 const page = document.body.dataset.page || 'home';
+const FESTIVE_OFFER_ENDS_AT = Date.parse('2026-12-31T23:59:59+02:00');
+const festiveOfferIsActive = Date.now() < FESTIVE_OFFER_ENDS_AT;
 const logoDataUri = 'assets/images/logo.png'; // sibeve logo image path
 
 const iconSvg = {
@@ -2035,6 +2384,25 @@ function footerMarkup() {
       </div>
       <div class="footer-main">
         <div class="container">
+          <div class="footer-discover" style="position:relative;z-index:46;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;padding:1.4rem;margin-bottom:2.25rem;border:1px solid rgba(249,155,29,0.55);border-radius:1.1rem;background:linear-gradient(120deg,#fff4dc,#ffe2a1);color:#252627;">
+            <div style="max-width:22rem;">
+              <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.1em;color:#a65a0a;">DISCOVER MORE</span>
+              <h3 style="margin:0.35rem 0;font-size:1.2rem;">A little more from Sibeve</h3>
+              <p style="margin:0;font-size:0.88rem;color:#4c4d4f;">Share your experience or find a fresh idea for your next campaign.</p>
+            </div>
+            <div class="footer-discover__links" style="display:flex;flex:1 1 440px;flex-wrap:wrap;gap:0.8rem;">
+              <a href="rate-service.html" style="display:flex;flex:1 1 210px;align-items:center;gap:0.8rem;min-height:4.5rem;padding:0.8rem;border:1px solid rgba(30,143,69,0.24);border-radius:0.85rem;background:#fff;color:#252627;box-shadow:0 6px 16px rgba(23,23,23,0.08);">
+                <span style="display:flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;flex:none;border-radius:0.7rem;background:#eef9f1;color:#18743a;">${icon('star')}</span>
+                <span style="flex:1;"><strong style="display:block;">Rate Our Service</strong><small style="color:#5d5f61;">Tell us how we did</small></span>
+                <span style="font-size:1.3rem;color:#18743a;">→</span>
+              </a>
+              <a href="weekly-inspiration.html" style="display:flex;flex:1 1 210px;align-items:center;gap:0.8rem;min-height:4.5rem;padding:0.8rem;border:1px solid rgba(249,155,29,0.35);border-radius:0.85rem;background:#fff;color:#252627;box-shadow:0 6px 16px rgba(23,23,23,0.08);">
+                <span style="display:flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;flex:none;border-radius:0.7rem;background:#fff8eb;color:#a65a0a;">${icon('bulb')}</span>
+                <span style="flex:1;"><strong style="display:block;">Weekly Inspiration</strong><small style="color:#5d5f61;">Ideas to keep you moving</small></span>
+                <span style="font-size:1.3rem;color:#a65a0a;">→</span>
+              </a>
+            </div>
+          </div>
           <div class="footer-grid">
             <div>
               <a href="index.html" class="brand" style="min-width:245px;"><img src="${logoDataUri}" alt="Sibeve logo" style="width:245px;"></a>
@@ -2049,8 +2417,6 @@ function footerMarkup() {
               <h4>Quick Links</h4>
               <ul class="clean-list" style="margin-top:1rem;">
                 ${navLinks.map(link => `<li><a class="text-light" href="${link.href}">${link.label}</a></li>`).join('')}
-                <li><a class="text-light" href="rate-service.html">${icon('star')} Rate Our Service</a></li>
-                <li><a class="text-light" href="weekly-inspiration.html">${icon('bulb')} Weekly Inspiration</a></li>
                 <li><a href="quote.html" style="color:var(--primary-300);font-weight:700;">Request a Quote</a></li>
               </ul>
             </div>
@@ -2094,7 +2460,7 @@ function footerMarkup() {
 }
 
 function heroCommon(badge, title, description, visual = '') {
-  return `<section class="hero">
+  const standardHero = `<section class="hero"${page === 'home' ? ` id="homeStandardHero"${festiveOfferIsActive ? ' hidden' : ''}` : ''}>
     <div class="container hero-inner">
       <div class="${visual ? 'hero-grid' : ''}">
         <div class="${revealClass('up')}">
@@ -2107,6 +2473,37 @@ function heroCommon(badge, title, description, visual = '') {
           </div>
         </div>
         ${visual}
+      </div>
+    </div>
+  </section>`;
+  if (page !== 'home') return standardHero;
+  return `${festiveOfferBanner()}${standardHero}`;
+}
+function festiveOfferBanner() {
+  return `<section class="festive-hero" id="festiveOfferBanner"${festiveOfferIsActive ? '' : ' hidden'} data-ends-at="${new Date(FESTIVE_OFFER_ENDS_AT).toISOString()}" aria-label="Limited-time festive offer">
+    <div class="festive-offer__slides" aria-hidden="true">
+      <img class="festive-offer__slide" src="assets/images/November/Manicipal-Council-of-Mbabane.jpeg" alt="" />
+      <img class="festive-offer__slide" src="assets/images/October/Trophie-2.jpeg" alt="" />
+      <img class="festive-offer__slide" src="assets/images/Promotional%20Items/promotional%20sublimated%20clothing.png" alt="" />
+      <img class="festive-offer__slide" src="assets/images/September/ANTI%20CORRUPTION%20(1).jpeg" alt="" />
+      <img class="festive-offer__slide" src="assets/images/November/Mbabane%20Day.jpeg" alt="" />
+    </div>
+    <div class="festive-hero__inner">
+      <div class="festive-offer__content">
+        <span class="festive-offer__eyebrow">${icon('gift')} Festive offers · Limited time</span>
+        <h1 class="festive-offer__title">Make your brand the gift everyone remembers.</h1>
+        <p class="festive-offer__copy">Celebrate the season with festive pricing on selected branded gifts, custom apparel and promotional products. Request a quote and our team will check the offer for your order.</p>
+        <div class="festive-offer__details">
+          <span>Use offer code <strong class="festive-offer__code">FESTIVE26</strong></span>
+          <span>Ends 31 December 2026</span>
+          <div class="festive-offer__countdown" aria-hidden="true">
+            <span><strong data-countdown="days">00</strong><small>Days</small></span>
+            <span><strong data-countdown="hours">00</strong><small>Hours</small></span>
+            <span><strong data-countdown="minutes">00</strong><small>Minutes</small></span>
+            <span><strong data-countdown="seconds">00</strong><small>Seconds</small></span>
+          </div>
+        </div>
+        <a class="festive-offer__button" href="quote.html?offer=FESTIVE26&amp;source=hero-banner">Request festive pricing ${icon('arrowRight')}</a>
       </div>
     </div>
   </section>`;
@@ -2146,14 +2543,11 @@ function homePage() {
         <div class="floating-card bottom-right secondary"><strong>5-Star Rated</strong><div style="font-size:0.8rem;color:var(--dark-400);">Client satisfaction</div></div>
       </div>
     </div>`)}
-    <section class="section section-dark" style="padding-top:0; margin-top:-3rem; background:transparent; color:white;">
-      <div class="container"><div class="stats-inline">${counterBlock(stats.slice(0,3))}</div></div>
-    </section>
     <section class="section" style="padding-top:2rem;">
       <div class="container">
         ${sectionHead('What We Do', 'Our Services', 'From corporate branding to custom apparel, we offer a complete range of promotional and branding solutions to elevate your business.')}
-        <div class="card-grid three" style="margin-top:3rem;">
-          ${services.map(service => `<a href="services.html#${service.id}" class="card card-hover ${revealClass('up')}"><div class="icon-box">${icon(service.icon)}</div><h3 style="margin-top:1.25rem;">${service.title}</h3><p class="text-muted" style="margin-top:0.75rem;">${service.shortDesc}</p><div style="margin-top:1.25rem;color:var(--primary-600);font-weight:700;display:flex;gap:0.5rem;align-items:center;">Learn More ${icon('arrowRight')}</div></a>`).join('')}
+        <div class="card-grid three home-services-grid" style="margin-top:3rem;">
+          ${services.map(service => `<a href="services.html#${service.id}" class="card card-hover service-card ${revealClass('up')}" style="background-image:linear-gradient(180deg,rgba(8,24,16,0.28) 0%,rgba(8,24,16,0.88) 100%),url('${service.image}')"><h3>${service.title}</h3><p style="margin-top:0.75rem;">${service.shortDesc}</p><div class="service-card-link" style="margin-top:1.25rem;font-weight:700;display:flex;gap:0.5rem;align-items:center;">Learn More ${icon('arrowRight')}</div></a>`).join('')}
         </div>
       </div>
     </section>
@@ -2161,7 +2555,9 @@ function homePage() {
       <div class="container two-col">
         <div class="reveal reveal-left">${placeholder('Team at Work', 'gradient-mixed', 450, 'assets/images/Promotional%20Items/Sibeve%20Staff.png')}</div>
         <div class="reveal reveal-right">
-          ${sectionHead('Why Choose Us', 'Your Trusted Branding Partner in Eswatini', 'We combine creativity, quality, and reliability to deliver branding solutions that truly make a difference.', 'left')}
+          <div style="text-align:center; display:block; width:100%;">
+            ${sectionHead('Why Choose Us', 'Your Trusted Branding Partner in Eswatini', 'We combine creativity, quality, and reliability to deliver branding solutions that truly make a difference.')}
+          </div>
           <div class="card-grid two" style="margin-top:2rem;">
             ${[
               ['zap','Fast Turnaround','Quick delivery without compromising on quality.'],
@@ -2191,7 +2587,7 @@ function homePage() {
         ${sectionHead('Testimonials', 'What Our Clients Say', 'Hear from businesses that trust us with their brand.')}
         <div class="testimonial-slider" id="testimonialSlider">
           <div class="testimonial-track" id="testimonialTrack">
-            ${testimonials.map(t => `<div class="testimonial-slide"><div class="panel card-hover ${revealClass('up')}"><p class="text-muted" style="margin-top:1rem;font-style:italic;line-height:1.6;">“${t.content}”</p><div style="border-top:1px solid var(--dark-100);margin-top:1.5rem;padding-top:1.5rem;text-align:center;"><div style="display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:0.75rem;"><div class="icon-box" style="border-radius:999px;background:var(--primary-100);font-weight:700;width:3rem;height:3rem;display:flex;align-items:center;justify-content:center;">${t.name.charAt(0)}</div><div><div style="font-weight:700;font-size:1.1rem;">${t.name}</div><div style="color:var(--dark-400);font-size:0.85rem;">${t.role}</div></div></div><div style="display:flex;gap:0.25rem;color:var(--accent-400);justify-content:center;">${Array.from({length:t.rating}).map(() => icon('star')).join('')}</div></div></div></div>`).join('')}
+            ${testimonials.map(t => `<div class="testimonial-slide"><div class="panel card-hover ${revealClass('up')}"><p class="text-muted" style="margin-top:1rem;font-style:italic;line-height:1.6;">“${t.content}”</p><div style="border-top:1px solid var(--dark-100);margin-top:1.5rem;padding-top:1.5rem;text-align:center;"><div style="display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:0.75rem;"><div class="icon-box" style="border-radius:999px;background:var(--primary-100);font-weight:700;width:3rem;height:3rem;display:flex;align-items:center;justify-content:center;">${t.name.charAt(0)}</div><div><div style="font-weight:700;font-size:1.1rem;">${t.name}</div><div style="color:var(--dark-400);font-size:0.85rem;">${t.role}</div><div class="testimonial-rating" style="gap:0.25rem;color:var(--accent-400);">${Array.from({length:t.rating}).map(() => icon('star')).join('')}</div></div></div></div></div></div>`).join('')}
           </div>
           <div class="testimonial-nav">
             <button type="button" id="testimonialPrev" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"></path></svg></button>
@@ -2291,6 +2687,63 @@ function initCounters() {
   counters.forEach(counter => observer.observe(counter));
 }
 
+function initFestiveOffer() {
+  const banner = document.getElementById('festiveOfferBanner');
+  const standardHero = document.getElementById('homeStandardHero');
+  if (!banner || !standardHero) return;
+  const endsAt = Date.parse(banner.dataset.endsAt);
+  const countdown = banner.querySelector('.festive-offer__countdown');
+  const slides = Array.from(banner.querySelectorAll('.festive-offer__slide'));
+  let timer;
+  let slideTimer;
+
+  function showStandardHero() {
+    banner.hidden = true;
+    standardHero.hidden = false;
+    if (timer) window.clearInterval(timer);
+    if (slideTimer) window.clearInterval(slideTimer);
+  }
+
+  if (!Number.isFinite(endsAt) || endsAt <= Date.now()) {
+    showStandardHero();
+    return;
+  }
+
+  if (slides.length) {
+    let activeSlide = 0;
+    slides[activeSlide].classList.add('is-active');
+    if (slides.length > 1) {
+      slideTimer = window.setInterval(() => {
+        slides[activeSlide].classList.remove('is-active');
+        activeSlide = (activeSlide + 1) % slides.length;
+        slides[activeSlide].classList.add('is-active');
+      }, 6000);
+    }
+  }
+
+  function updateCountdown() {
+    const remaining = endsAt - Date.now();
+    if (remaining <= 0) {
+      showStandardHero();
+      return;
+    }
+
+    const values = {
+      days: Math.floor(remaining / 86400000),
+      hours: Math.floor((remaining / 3600000) % 24),
+      minutes: Math.floor((remaining / 60000) % 60),
+      seconds: Math.floor((remaining / 1000) % 60)
+    };
+    Object.entries(values).forEach(([unit, value]) => {
+      const element = countdown.querySelector(`[data-countdown="${unit}"]`);
+      element.textContent = String(value).padStart(2, '0');
+    });
+  }
+
+  updateCountdown();
+  timer = window.setInterval(updateCountdown, 1000);
+}
+
 function initNewsletter() {
   const form = document.getElementById('newsletterForm');
   const email = document.getElementById('newsletterEmail');
@@ -2310,6 +2763,7 @@ function initTestimonialSlider() { }
 initNav();
 initReveal();
 initCounters();
+initFestiveOffer();
 initNewsletter();
 initPortfolio();
 initTestimonialSlider();

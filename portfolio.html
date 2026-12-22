@@ -581,6 +581,27 @@ button {
 .testimonial-slide .panel {
   height: 100%;
 }
+.testimonial-slide .panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.testimonial-slide .panel > p {
+  width: 100%;
+  max-width: 44rem;
+  text-align: center;
+}
+.testimonial-slide .panel > div {
+  justify-content: center;
+  width: 100%;
+}
+.testimonial-slide .testimonial-rating {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
 .testimonial-nav {
   display: flex;
   justify-content: center;
@@ -1343,13 +1364,42 @@ window.SITE_DATA = {
   ],
   portfolioCategories: ['All', 'Corporate Branding', 'Apparel', 'Promotional Items', 'Signage & Banners', 'Exhibition', 'Promotional Videos'],
   portfolioItems: [
-    { id: 76, title: 'Sublimated Golf Tshirt', category: 'Apparel', description: 'sublimated golf tshirts, activations, and branded storytelling.', gradient: 'gradient-mixed', image: 'assets/images/July/Tshirt (2).png' },
+  { id: 104, title: 'RDCO Branded Apparel', category: 'Apparel', description: 'Custom branded apparel for RDCO, featuring coordinated colors and professional corporate presentation.', gradient: 'gradient-mixed', image: 'assets/images/December/RGCO.jpeg' },
+  { id: 103, title: 'RDCO Corporate Golf Shirts', category: 'Apparel', description: 'Premium custom golf shirts created for RDCO to deliver a polished, unified team appearance.', gradient: 'gradient-primary', image: 'assets/images/December/RGCO1.jpeg' },
+  { id: 102, title: 'RDCO Promotional Apparel', category: 'Apparel', description: 'Branded promotional apparel designed for RDCO events, team visibility, and lasting brand recall.', gradient: 'gradient-accent', image: 'assets/images/December/RGCO2.jpeg' },
+  { id: 101, title: 'Ministry of Tourism Decor', category: 'Exhibition', description: 'Custom exhibition decor created for the Ministry of Tourism to provide a professional and welcoming event environment.', gradient: 'gradient-dark-green', image: 'assets/images/December/Minisstry-of-tourism-decor.jpeg' },
+  { id: 100, title: 'Ministry of Tourism Exhibition Decor', category: 'Exhibition', description: 'Branded exhibition and event decor highlighting the Ministry of Tourism through a cohesive, high-quality display.', gradient: 'gradient-accent-green', image: 'assets/images/December/Minisstry-of-tourism-decor1.jpeg' },
+  { id: 99, title: 'Ministry of Public Service Decor', category: 'Exhibition', description: 'Custom event decor and branded exhibition presentation created for the Ministry of Public Service.', gradient: 'gradient-dark', image: 'assets/images/December/Ministry-of-public-service-decor.jpeg' },
+  { id: 98, title: 'MCM Custom Trophy', category: 'Promotional Items', description: 'Custom MCM trophy crafted to celebrate achievement and recognize outstanding performance.', gradient: 'gradient-accent', image: 'assets/images/December/MCM-Trophy%27s.jpeg' },
+  { id: 97, title: 'MCM Award Trophy', category: 'Promotional Items', description: 'Premium MCM award trophy designed with a polished finish for an unforgettable recognition experience.', gradient: 'gradient-primary', image: 'assets/images/December/MCM-Trophys.jpeg' },
+  { id: 96, title: 'Custom Award Trophies', category: 'Promotional Items', description: 'A selection of branded trophies and awards created to honor excellence and memorable milestones.', gradient: 'gradient-mixed', image: 'assets/images/December/Trophies.jpeg' },
+  { id: 95, title: 'Premium Custom Trophy', category: 'Promotional Items', description: 'Premium custom trophy with a high-quality finish, designed for corporate awards and special achievements.', gradient: 'gradient-dark-green', image: 'assets/images/December/Trophy.jpeg' },
+  { id: 94, title: 'Green Mamba Ladies Football Club Promotional Video', category: 'Promotional Videos', description: 'Promotional video showcasing Sibeve-branded apparel and team support for the Green Mamba Ladies Football Club.', gradient: 'gradient-mixed', video: 'assets/Videos/September/Green%20Mamba%20Ladies%20Football%20club.mp4', image: 'assets/images/Donations/Green%20Mamba%20Ladies%20Football%20Club.jpeg' },
+  { id: 93, title: 'Green Mamba Promotional Video', category: 'Promotional Videos', description: 'Promotional video featuring Sibeve branding and apparel support for the Green Mamba campaign.', gradient: 'gradient-primary', video: 'assets/Videos/September/Green%20Mamba.mp4', image: 'assets/images/Donations/Green%20Mamba.jpeg' },
+  { id: 92, title: 'Green Mamb Promotional Video', category: 'Promotional Videos', description: 'Promotional video highlighting branded merchandise and community engagement for the Green Mamb project.', gradient: 'gradient-accent', video: 'assets/Videos/September/Green%20Mamb.mp4', image: 'assets/images/Donations/Green%20Mamba%20(1).jpeg' },
+  { id: 91, title: 'Celebrating Community & Sport — Custom Sublimated Golf Shirts for Mbabane Day!', category: 'Apparel', description: 'Outfitting participants and organizers for Mbabane Day with custom-sublimated corporate golf shirts! Look unified, professional, and ready for action at your next corporate tournament or civic celebration.', gradient: 'gradient-mixed', image: 'assets/images/November/Mbabane-Day-Group-pic.jpeg' },   
+  { id: 90, title: 'Empowering Team Presence — Custom Sublimated Golf Shirts for the Municipal Council of Mbabane!', category: 'Apparel', description: 'Outfitting the team at the Municipal Council of Mbabane with vibrant, custom-sublimated polo golf shirts! Perfect for conferences, official expos, and corporate events to ensure a polished, unified, and memorable team presentation.', gradient: 'gradient-mixed', image: 'assets/images/November/Manicipal-Council.jpeg' }, 
+  { id: 89, title: 'Elevating Brand Presence — Premium Custom Golf Shirts for Busi Quip (Pty) Ltd!', category: 'Apparel', description: 'Outfitting the team at Busi Quip (Pty) Ltd with high-quality custom corporate golf shirts! Stand out at outdoor events, look cohesive, and represent your brand with confidence.', gradient: 'gradient-mixed', image: 'assets/images/November/Busiquip.jpeg' }, 
+  { id: 88, title: 'HONORING EXCELLENCE — PREMIUM CUSTOM AWARDS & TROPHIES!', category: 'Promotional Items', description: 'Celebrate top performers and monumental milestones with custom-engraved glass, acrylic, and wooden awards. Recognize outstanding achievement and inspire victory with Sibeve!', gradient: 'gradient-mixed', image: 'assets/images/October/Trophie-2.jpeg' },  
+  { id: 87, title: 'MAKE EVERY EVENT UNFORGETTABLE.', category: 'Apparel', description: 'From vibrant, custom-sublimated sports apparel to interactive photo frames and event banners, Sibeve helps you create a lasting impact at every activation. Capture, connect, and grow your brand with Sibeve!', gradient: 'gradient-mixed', image: 'assets/images/October/Sports-council-shukuma-individual.jpeg' },  
+  { id: 86, title: 'DRIVING ACTIVE COMMUNITIES — VIBRANT BRANDING FOR SHUKUMA ESWATINI!', category: 'Apparel', description: 'From custom-printed event t-shirts to high-visibility feather banners, our vibrant sublimation printing brings community movements to life. Power your sports events and health initiatives with Sibeve!', gradient: 'gradient-mixed', image: 'assets/images/October/Sports-council-shukuma.jpeg' },
+  { id: 85, title: 'Powering The GREEN MAMBA LADIES FC — Championship looks with sublimation!', category: 'Apparel', description: 'Outfitting the fierce Green Mamba Ladies Football Club with premium, custom-sublimated sportswear! Look sharp, stay comfortable, and dominate the match in style with Sibeve.', gradient: 'gradient-mixed', image: 'assets/images/Donations/Green%20Mamba%20Ladies%20Football%20Club.jpeg' },
+  { id: 84, title: 'Vibrant Custom Apparel — Elevate Your Brand With Sublimation!', category: 'Apparel', description: 'Proudly representing Eswatini with custom sportswear and promotional gear! Strong brands unite communities and inspire progress—partner with Sibeve for high-impact branding solutions.', gradient: 'gradient-mixed', image: 'assets/images/September/ANTI%20CORRUPTION.jpeg' },
+  { id: 83, title: 'Insulated Stainless Steel Tumblers', category: 'Promotional Items', description: 'Double-wall stainless steel tumblers personalized with custom logos.', gradient: 'gradient-mixed', image: 'assets/images/September/Stainless%20Cups.jpeg' },  
+  { id: 82, title: 'Professional Custom Jersey Printing & Branding', category: 'Apparel', description: 'Precision heat-press and dye sublimation printing for custom sports jerseys.', gradient: 'gradient-mixed', image: 'assets/images/September/Tshirt%20Press%20printing%20(1).jpeg' },
+  { id: 81, title: 'Custom Heat Press Vinyl Jersey Printing', category: 'Apparel', description: 'Precision heat transfer vinyl application for customized sports kits, team uniforms, and personalized player numbers with a smooth, durable finish.', gradient: 'gradient-mixed', image: 'assets/images/September/Tshirt%20Press%20printing.jpeg' },
+  { id: 80, title: 'Full-Sublimation Custom Soccer & Team Shirts', category: 'Apparel', description: 'Professional full-color dye sublimation t-shirt printing for sports clubs, corporate leagues, and customized promotional sportswear with vibrant, fade-resistant finishes.', gradient: 'gradient-mixed', image: 'assets/images/September/Tshirt%20Press%20printing%20(2).jpeg' },
+  { id: 79, title: 'Permier Independent Lihiya', category: 'Apparel', description: 'Vibrant, high-definition printed promotional fabric wraps tailored for independent schools, corporate anniversaries, cultural celebrations.', gradient: 'gradient-mixed', image: 'assets/images/September/Premier%20Lihiya.jpeg' },
+  { id: 78, title: 'Handcrafted Eswatini Beaded Emagcebesha Necklaces', category: 'Apparel', description: 'Handcrafted traditional beaded necklaces and cultural jewelry designed for events, schools, dance troupes, and corporate souvenir gifts', gradient: 'gradient-mixed', image: 'assets/images/September/Emagcebesha.jpeg' },
+  //new updated portfolio items
+  
+  { id: 77, title: 'High-Quality Branded Sublimated Polo Shirts', category: 'Apparel', description: 'Custom sublimated golf t-shirts engineered for corporate branding, promotional activations, and high-impact company storytelling.', gradient: 'gradient-mixed', image: 'assets/images/July/Tshirt (2).png' },
   { id: 76, title: 'K&H, Sublimated Golf Tshirt', category: 'Apparel', description: 'sublimated golf tshirts, activations, and branded storytelling.', gradient: 'gradient-mixed', image: 'assets/images/July/Tshirt (1).png' },
   { id: 75, title: 'Poster Prints', category: 'Corporate Branding', description: 'Promotional poster prints, activations, and branded storytelling.', gradient: 'gradient-mixed', image: 'assets/images/July/poster.jpeg' },
   { id: 74, title: 'Poster Prints', category: 'Corporate Branding', description: 'Promotional poster prints, activations, and branded storytelling.', gradient: 'gradient-mixed', image: 'assets/images/July/poster (2).jpeg' },
   { id: 73, title: 'Poster Prints', category: 'Corporate Branding', description: 'Promotional poster prints, activations, and branded storytelling.', gradient: 'gradient-mixed', image: 'assets/images/July/poster (1).jpeg' },  
   { id: 72, title: 'Contravision', category: 'Corporate Branding', description: 'Contravision graphic complited for a polished, professional brand presence.', gradient: 'gradient-mixed', image: 'assets/images/July/engraving.jpeg' },  
-  { id: 71, title: 'Promotional Prints', category: 'Promotional Videos', description: 'Promotional video content will be added here to showcase Sibeve campaigns, activations, and branded storytelling.', gradient: 'gradient-mixed', image: 'assets/images/Promotional%20Items/Branded%20Apperel.jpg' },
+  { id: 71, title: 'Promotional Prints', category: 'Apparel', description: 'Promotional video content will be added here to showcase Sibeve campaigns, activations, and branded storytelling.', gradient: 'gradient-mixed', image: 'assets/images/Promotional%20Items/Branded%20Apperel.jpg' },
     { id: 1, title: 'After Painting Letshego', category: 'Corporate Branding', description: 'After Painting Letshego corporate branding project completed for a polished, professional brand presence.', gradient: 'gradient-primary', image: 'assets/images/Corporate%20Branding/After%20Painting%20-%20letshego.png' },
     { id: 2, title: 'Door Frosting', category: 'Corporate Branding', description: 'Door Frosting corporate branding project completed for a polished, professional brand presence.', gradient: 'gradient-accent', image: 'assets/images/Corporate%20Branding/Door%20frosting.png' },
     { id: 3, title: 'Glass Frosting', category: 'Corporate Branding', description: 'Glass Frosting corporate branding project completed for a polished, professional brand presence.', gradient: 'gradient-dark', image: 'assets/images/Corporate%20Branding/glass%20frosting.png' },
@@ -1550,6 +1600,13 @@ function footerMarkup() {
       </div>
       <div class="footer-main">
         <div class="container">
+          <div style="position:relative;z-index:46;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.25rem;padding:1.4rem;margin-bottom:2.25rem;border:1px solid rgba(249,155,29,0.55);border-radius:1.1rem;background:linear-gradient(120deg,#fff4dc,#ffe2a1);color:#252627;">
+            <div style="max-width:22rem;"><span style="font-size:0.72rem;font-weight:800;letter-spacing:0.1em;color:#a65a0a;">DISCOVER MORE</span><h3 style="margin:0.35rem 0;font-size:1.2rem;">A little more from Sibeve</h3><p style="margin:0;font-size:0.88rem;color:#4c4d4f;">Share your experience or find a fresh idea for your next campaign.</p></div>
+            <div style="display:flex;flex:1 1 440px;flex-wrap:wrap;gap:0.8rem;">
+              <a href="rate-service.html" style="display:flex;flex:1 1 210px;align-items:center;gap:0.8rem;min-height:4.5rem;padding:0.8rem;border:1px solid rgba(30,143,69,0.24);border-radius:0.85rem;background:#fff;color:#252627;box-shadow:0 6px 16px rgba(23,23,23,0.08);"><span style="display:flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;flex:none;border-radius:0.7rem;background:#eef9f1;color:#18743a;">${icon('star')}</span><span style="flex:1;"><strong style="display:block;">Rate Our Service</strong><small style="color:#5d5f61;">Tell us how we did</small></span><span style="font-size:1.3rem;color:#18743a;">→</span></a>
+              <a href="weekly-inspiration.html" style="display:flex;flex:1 1 210px;align-items:center;gap:0.8rem;min-height:4.5rem;padding:0.8rem;border:1px solid rgba(249,155,29,0.35);border-radius:0.85rem;background:#fff;color:#252627;box-shadow:0 6px 16px rgba(23,23,23,0.08);"><span style="display:flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;flex:none;border-radius:0.7rem;background:#fff8eb;color:#a65a0a;">${icon('bulb')}</span><span style="flex:1;"><strong style="display:block;">Weekly Inspiration</strong><small style="color:#5d5f61;">Ideas to keep you moving</small></span><span style="font-size:1.3rem;color:#a65a0a;">→</span></a>
+            </div>
+          </div>
           <div class="footer-grid">
             <div>
               <a href="index.html" class="brand" style="min-width:245px;"><img src="${logoDataUri}" alt="Sibeve logo" style="width:245px;"></a>
@@ -1564,8 +1621,6 @@ function footerMarkup() {
               <h4>Quick Links</h4>
               <ul class="clean-list" style="margin-top:1rem;">
                 ${navLinks.map(link => `<li><a class="text-light" href="${link.href}">${link.label}</a></li>`).join('')}
-                <li><a class="text-light" href="rate-service.html">${icon('star')} Rate Our Service</a></li>
-                <li><a class="text-light" href="weekly-inspiration.html">${icon('bulb')} Weekly Inspiration</a></li>
                 <li><a href="quote.html" style="color:var(--primary-300);font-weight:700;">Request a Quote</a></li>
               </ul>
             </div>
@@ -1680,7 +1735,7 @@ function homePage() {
         ${sectionHead('Testimonials', 'What Our Clients Say', 'Hear from businesses that trust us with their brand.')}
         <div class="testimonial-slider" id="testimonialSlider">
           <div class="testimonial-track" id="testimonialTrack">
-            ${testimonials.map(t => `<div class="testimonial-slide"><div class="panel card-hover ${revealClass('up')}"><div style="display:flex;gap:0.25rem;color:var(--accent-400);">${Array.from({length:t.rating}).map(() => icon('star')).join('')}</div><p class="text-muted" style="margin-top:1rem;font-style:italic;">“${t.content}”</p><div style="display:flex;gap:1rem;align-items:center;border-top:1px solid var(--dark-100);margin-top:1.5rem;padding-top:1.5rem;"><div class="icon-box" style="border-radius:999px;background:var(--primary-100);font-weight:700;">${t.name.charAt(0)}</div><div><div style="font-weight:700;">${t.name}</div><div style="color:var(--dark-400);font-size:0.9rem;">${t.role}</div></div></div></div></div>`).join('')}
+            ${testimonials.map(t => `<div class="testimonial-slide"><div class="panel card-hover ${revealClass('up')}"><p class="text-muted" style="margin-top:1rem;font-style:italic;">“${t.content}”</p><div style="display:flex;gap:1rem;align-items:center;border-top:1px solid var(--dark-100);margin-top:1.5rem;padding-top:1.5rem;"><div class="icon-box" style="border-radius:999px;background:var(--primary-100);font-weight:700;">${t.name.charAt(0)}</div><div style="text-align:center;"><div style="font-weight:700;">${t.name}</div><div style="color:var(--dark-400);font-size:0.9rem;">${t.role}</div><div class="testimonial-rating" style="gap:0.25rem;color:var(--accent-400);">${Array.from({length:t.rating}).map(() => icon('star')).join('')}</div></div></div></div></div>`).join('')}
           </div>
           <div class="testimonial-nav">
             <button type="button" id="testimonialPrev" aria-label="Previous testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"></path></svg></button>
@@ -1718,7 +1773,10 @@ function servicesPage() {
 }
 
 function galleryCard(item, preview = false) {
-  return `<button class="gallery-card card-hover ${revealClass('up')}" type="button" data-portfolio-id="${item.id}"><div class="gallery-media">${placeholder(item.title, item.gradient, preview ? 280 : 300, item.image)}<div class="gallery-overlay"><div><div style="font-size:0.75rem;font-weight:700;color:var(--primary-300);text-transform:uppercase;letter-spacing:0.06em;">${item.category}</div><h3 style="margin:0.35rem 0 0.2rem;">${item.title}</h3>${preview ? '' : `<p style="margin:0;color:rgba(255,255,255,0.8);font-size:0.9rem;">${item.description}</p>`}</div></div></div></button>`;
+  const media = item.video
+    ? `<video muted preload="metadata" playsinline ${item.image ? `poster="${item.image}"` : ''} style="display:block;width:100%;height:300px;object-fit:cover;background:var(--dark-950);"><source src="${item.video}" type="video/mp4"></video>`
+    : placeholder(item.title, item.gradient, preview ? 280 : 300, item.image);
+  return `<button class="gallery-card card-hover ${revealClass('up')}" type="button" data-portfolio-id="${item.id}"><div class="gallery-media">${media}<div class="gallery-overlay"><div><div style="font-size:0.75rem;font-weight:700;color:var(--primary-300);text-transform:uppercase;letter-spacing:0.06em;">${item.category}</div><h3 style="margin:0.35rem 0 0.2rem;">${item.title}</h3>${preview ? '' : `<p style="margin:0;color:rgba(255,255,255,0.8);font-size:0.9rem;">${item.description}</p>`}</div></div></div></button>`;
 }
 
 function portfolioPage() {
@@ -1977,9 +2035,11 @@ function initPortfolio() {
   cards.forEach(card => card.addEventListener('click', () => {
     const item = portfolioItems.find(entry => String(entry.id) === card.dataset.portfolioId);
     if (!item || !lightbox) return;
-    lightboxMedia.innerHTML = item.image
-  ? `<img src="${item.image}" alt="${item.title}" style="display:block;width:100%;max-height:80vh;object-fit:contain;border-radius:var(--radius-lg);margin:0 auto;background:var(--dark-950);" />`
-  : placeholder(item.title, item.gradient, 420, item.image);
+    lightboxMedia.innerHTML = item.video
+      ? `<video controls autoplay playsinline preload="metadata" ${item.image ? `poster="${item.image}"` : ''} style="display:block;width:100%;max-height:80vh;border-radius:var(--radius-lg);margin:0 auto;background:var(--dark-950);"><source src="${item.video}" type="video/mp4"></video>`
+      : item.image
+        ? `<img src="${item.image}" alt="${item.title}" style="display:block;width:100%;max-height:80vh;object-fit:contain;border-radius:var(--radius-lg);margin:0 auto;background:var(--dark-950);" />`
+        : placeholder(item.title, item.gradient, 420, item.image);
     lightboxTitle.textContent = item.title;
     lightboxCategory.textContent = item.category;
     lightboxDescription.textContent = item.description;
